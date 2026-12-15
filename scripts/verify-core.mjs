@@ -74,6 +74,9 @@ assert(capped.undoStack[0][0].id === '9', 'the oldest snapshot beyond the cap is
 
 assert(sanitizeElement({ type: 'nope' }) === null, 'unknown element types are rejected')
 assert(sanitizeElement({ type: 'rect', x1: 0, y1: 0, x2: 'bad', y2: 4 }) === null, 'non-finite shape coordinates are rejected')
+const savedText = sanitizeElement({ type: 'text', x: 12, y: 24, color: '#1971c2', size: 5, text: 'Board note' })
+assert(savedText?.text === 'Board note' && savedText.x === 12, 'valid text elements are restored')
+assert(sanitizeElement({ type: 'text', x: 0, y: 0, text: 123 }) === null, 'invalid text payloads are rejected')
 
 const repaired = sanitizeElement({
   type: 'freehand',

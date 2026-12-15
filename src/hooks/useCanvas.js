@@ -4,6 +4,7 @@ import { useSketchStore } from '../store/useSketchStore.js'
 import { drawScene } from '../utils/drawElement.js'
 import { cloneElement, createElement, hasVisibleSize, updateDraft } from '../utils/elements.js'
 import { pointFromEvent } from '../utils/pointer.js'
+import { createId } from '../utils/elements.js'
 
 /**
  * Owns the canvas bitmap, pointer input, and redraw loop.
@@ -12,7 +13,7 @@ import { pointFromEvent } from '../utils/pointer.js'
  * (the transient coordinates live outside React). Pointer moves only update
  * that draft and schedule one redraw per frame.
  */
-export function useCanvas(canvasRef) {
+export function useCanvas(canvasRef, onTextRequest) {
   const draftRef = useRef(null)
 
   useEffect(() => {
@@ -115,6 +116,12 @@ export function useCanvas(canvasRef) {
       if (useSketchStore.getState().dialog) return
 
       event.preventDefault()
+      const point = pointFromEvent(event, canvas)
+      const { tool, color, size } = useSketchStore.getState()
+      if (tool === 'text') {
+        onTextRequest({ x: point.x, y: point.y, color, size, id: createId() })
+        return
+      }
       activePointer = event.pointerId
 
       try {
@@ -123,8 +130,6 @@ export function useCanvas(canvasRef) {
         /* Capture can fail if the pointer ended before we asked for it. */
       }
 
-      const point = pointFromEvent(event, canvas)
-      const { tool, color, size } = useSketchStore.getState()
       draftRef.current = createElement(tool, color, size, point)
       requestDraw()
     }
@@ -180,5 +185,5 @@ export function useCanvas(canvasRef) {
       window.removeEventListener('resize', requestDraw)
       draftRef.current = null
     }
-  }, [canvasRef])
+  }, [canvasRef, onTextRequest])
 }

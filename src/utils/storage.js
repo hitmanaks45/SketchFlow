@@ -125,6 +125,12 @@ export function sanitizeElement(value) {
     return { ...element, points }
   }
 
+  if (value.type === 'text') {
+    if (!Number.isFinite(value.x) || !Number.isFinite(value.y) || typeof value.text !== 'string') return null
+    if (value.text.length > 10000) return null
+    return { ...element, x: value.x, y: value.y, text: value.text }
+  }
+
   const x1 = Number(value.x1)
   const y1 = Number(value.y1)
   const x2 = Number(value.x2)

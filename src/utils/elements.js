@@ -13,6 +13,9 @@ export function isFreehandType(type) {
 /** Build the element that exists at the moment the pointer goes down. */
 export function createElement(tool, color, size, point) {
   const id = createId()
+  if (tool === 'text') {
+    return { id, type: tool, color, size, x: point.x, y: point.y, text: '' }
+  }
   if (isFreehandType(tool)) {
     return {
       id,
@@ -51,6 +54,7 @@ export function cloneElement(element) {
 
 export function hasVisibleSize(element) {
   if (!element) return false
+  if (element.type === 'text') return typeof element.text === 'string' && element.text.trim().length > 0
   if (isFreehandType(element.type)) return Array.isArray(element.points) && element.points.length > 0
   return isLongEnoughShape(element)
 }

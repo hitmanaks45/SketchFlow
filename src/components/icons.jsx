@@ -68,6 +68,14 @@ export function IconTriangle() {
   )
 }
 
+export function IconText() {
+  return (
+    <Svg>
+      <path {...cap} d="M5 6h14M12 6v13M8.5 19h7" />
+    </Svg>
+  )
+}
+
 export function IconUndo() {
   return (
     <Svg>
@@ -141,4 +149,5 @@ export const TOOL_ICONS = {
   rect: IconRect,
   circle: IconCircle,
   triangle: IconTriangle,
+  text: IconText,
 }

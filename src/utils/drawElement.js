@@ -46,11 +46,25 @@ export function drawElement(ctx, element) {
     case 'triangle':
       strokeTriangle(ctx, element)
       break
+    case 'text':
+      drawText(ctx, element)
+      break
     default:
       break
   }
 
   ctx.restore()
+}
+
+function drawText(ctx, element) {
+  if (!element.text || !Number.isFinite(element.x) || !Number.isFinite(element.y)) return
+  ctx.globalCompositeOperation = 'source-over'
+  ctx.fillStyle = element.color || '#1e1e1e'
+  ctx.font = `${Math.max(12, element.size * 4)}px "Segoe UI", system-ui, sans-serif`
+  ctx.textBaseline = 'top'
+  const lines = element.text.split('\n')
+  const lineHeight = Math.max(12, element.size * 4) * 1.25
+  lines.forEach((line, index) => ctx.fillText(line, element.x, element.y + index * lineHeight))
 }
 
 export function drawScene(ctx, elements, draft) {

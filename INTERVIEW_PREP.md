@@ -128,4 +128,4 @@ The live canvas is transparent so eraser holes reveal the CSS grid. `canvas.toDa
 
 ## Shortcuts to mention if the interviewer asks "what would you add?"
 
-Selection and text are the obvious missing tools. Both fit the same element list: a new `type`, a branch in `drawElement`, and a commit through `commitElements`. Collaboration would replace the autosave snapshot with a stream of commits, not a second drawing implementation. `toBlob` would replace `toDataURL` if export memory became a problem. None of those require changing the two-stack history model.
+Selection is a natural future tool. Text is now implemented as a scene element: select Text, click to place an inline editor, type, and press Enter to commit (Shift+Enter inserts a newline; Escape cancels). Committed text is rendered by the canvas, sanitized on restore, and uses the existing history and autosave paths. Collaboration would replace the autosave snapshot with a stream of commits, not a second drawing implementation. `toBlob` would replace `toDataURL` if export memory became a problem. Neither requires changing the two-stack history model.

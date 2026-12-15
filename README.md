@@ -4,7 +4,7 @@ SketchFlow is a browser based digital whiteboard built with React, JavaScript, V
 
 ## Features
 
-- Freehand pen, eraser, line, arrow, rectangle, circle, and triangle tools
+- Freehand pen, text, eraser, line, arrow, rectangle, circle, and triangle tools
 - Color swatches, custom color input, and adjustable brush size
 - Undo and redo with up to 50 scene snapshots
 - Confirmed clear action that can be undone
@@ -59,6 +59,7 @@ scripts/verify-core.mjs
 | Shortcut | Action |
 | --- | --- |
 | P / E / L / A / R / C / T | Pen / eraser / line / arrow / rectangle / circle / triangle |
+| X | Place text; type and press Enter to commit (Shift+Enter adds a line) |
 | `[` / `]` | Decrease / increase brush size |
 | Shift + drag | Snap lines and arrows to 45°; constrain rectangle and triangle bounds |
 | Ctrl/Cmd + Z | Undo |
@@ -69,7 +70,7 @@ scripts/verify-core.mjs
 | ? | Show shortcut help |
 | Esc | Close a dialog |
 
-Shortcuts are paused when an input is focused or a dialog is open.
+Shortcuts are paused when an input is focused or a dialog is open. To add text, select Text and click the canvas where it should start. Type into the editor and press Enter to save; Shift+Enter inserts a newline, Escape cancels, and clicking elsewhere saves the entered text.
 
 ## Deploy to Vercel
 
@@ -77,4 +78,4 @@ Push the project to GitHub and import the repository in Vercel. Use the Vite pre
 
 ## Data and limitations
 
-Saved drawings are local to the browser profile and are not uploaded to the deployment. Storage payloads are validated on load; undo history is not restored after a refresh. The canvas is a scene of strokes and shapes rather than selectable individual objects. Text, selection, and collaboration are not implemented.
+Saved drawings are local to the browser profile and are not uploaded to the deployment. Storage payloads are validated on load; undo history is not restored after a refresh. The canvas is a scene of strokes, text, and shapes rather than selectable individual objects. Selection and collaboration are not implemented.

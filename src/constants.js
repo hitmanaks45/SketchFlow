@@ -37,6 +37,7 @@ export const TOOL_LIST = [
   { id: 'rect', label: 'Rectangle', shortcut: 'R' },
   { id: 'circle', label: 'Circle', shortcut: 'C' },
   { id: 'triangle', label: 'Triangle', shortcut: 'T' },
+  { id: 'text', label: 'Text', shortcut: 'X' },
 ]
 
 export const TOOL_IDS = TOOL_LIST.map((tool) => tool.id)
